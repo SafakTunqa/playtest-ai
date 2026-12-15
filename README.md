@@ -1,10 +1,10 @@
 # Playtest AI
 
-**Evidence-first QA triage for a live multiplayer game.** Playtest AI reads the technical events of every match of **BiFazla**, a real-time two-player mobile auction game on Google Play, and flags price, reconnect and connection problems before a player opens a support ticket. Automatic findings come from deterministic Python rules at zero model cost. An LLM review is optional, owner-approved and only shown when its cited evidence checks out.
+**Evidence-first QA triage for a real-time multiplayer game.** Playtest AI reads the technical events of every match of **BiFazla**, a real-time two-player mobile auction game being prepared for release on Google Play, and flags price, reconnect and connection problems before a player opens a support ticket. Automatic findings come from deterministic Python rules at zero model cost. An LLM review is optional, owner-approved and only shown when its cited evidence checks out.
 
 ## The problem
 
-In BiFazla two players bid against each other in short live auctions. Players on mobile networks drop out and come back in the middle of an auction. When they return, "I saw the old price" is a common complaint and a hard one to judge:
+In BiFazla two players bid against each other in short live auctions. Players on mobile networks drop out and come back in the middle of an auction. When they return, a complaint like "I saw the old price" is hard to judge:
 
 - the price may have **legitimately** risen while they were away,
 - the server may have sent a stale state,
@@ -23,7 +23,7 @@ Playtest's API, its own PostgreSQL database and a retention job run on Google Cl
 | 14 Dec 2026 | Two reconnects in the middle of an auction, before Playtest events were enabled | Both consistent. The bid before the drop, the opponent's view, the bid on return, the sale and the archived record agree. In round 2 the opponent raised from 2 to 3 while the player was away and the returning player correctly saw 3. No model calls. [Report](docs/evidence/2026-12-14-private-match.json) |
 | 15 Dec 2026 | The same flow with Playtest events enabled, plus a support ticket opened from the match | 4 events delivered (2 disconnects, 2 return snapshots), 0 rejected, empty queue. Both reconnects were classified as *incomplete* because automated clients send no screen receipt, so no false alarm was raised. The ticket was linked to the round 2 reconnect with 2 evidence rows. The other player got 404 for it and the chat never entered the event report. Afterwards the server was ready with 0 active rooms and 0 pending writes. [Report](docs/evidence/2026-12-15-live-support.json) |
 
-Neither run observed a physical screen, so the price-mismatch check has not fired in production yet. The next acceptance step is one auction on two real phones running the current Android release.
+Neither run observed a physical screen, so the price-mismatch check has not fired in production yet. The next acceptance step is one auction on two real phones running the current Android build.
 
 ### Automated tests, 15 Dec 2026
 
