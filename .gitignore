@@ -1,0 +1,18 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+*.sqlite3*
+.coverage
+.pytest_cache/
+node_modules/
+*.tar.gz
+
+# Keys and secrets never enter the repository
+.env.*
+!.env.example
+*.dpapi
+*.pem
+*.key
+secrets/
+openai-key

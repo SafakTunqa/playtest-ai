@@ -1,0 +1,95 @@
+{
+  "scope": "BiFazla",
+  "server_release": "cloud-023c8ee225af1fb67bb23a234d9fe00bb4c0981e",
+  "previous_release": "cloud-aa2b28a6d006bd55e50e230a84566dfc3b3f828f",
+  "mode": "production",
+  "origin": "authorized_private_support_test",
+  "matches": 1,
+  "clients": "two_socket_io_guests",
+  "physical_display_observed": false,
+  "playtest_telemetry": true,
+  "backup_digest_verified": true,
+  "room_joined_at": "2026-12-15T11:44:18.304Z",
+  "finished": "2026-12-15T11:44:59.637Z",
+  "result": "completed",
+  "cards": 10,
+  "rows": [
+    {
+      "round": 1,
+      "seat": "B",
+      "before": 2,
+      "peer": 2,
+      "returned": 2,
+      "sameTurn": true,
+      "sale": 2,
+      "archived": 2,
+      "consistent": true
+    },
+    {
+      "round": 2,
+      "seat": "A",
+      "before": 2,
+      "peer": 3,
+      "returned": 3,
+      "sameTurn": true,
+      "sale": 3,
+      "archived": 3,
+      "consistent": true
+    }
+  ],
+  "telemetry": {
+    "event_count": 4,
+    "observations": [
+      "incomplete",
+      "incomplete"
+    ],
+    "rendered_receipts": 0,
+    "events": [
+      {
+        "seat": "B",
+        "round": 1,
+        "event": "player_disconnected",
+        "bid": 2
+      },
+      {
+        "seat": "B",
+        "round": 1,
+        "event": "reconnect_snapshot",
+        "bid": 2
+      },
+      {
+        "seat": "A",
+        "round": 2,
+        "event": "player_disconnected",
+        "bid": 2
+      },
+      {
+        "seat": "A",
+        "round": 2,
+        "event": "reconnect_snapshot",
+        "bid": 3
+      }
+    ]
+  },
+  "support": {
+    "round": 2,
+    "seat": "A",
+    "messages": 1,
+    "replies": 0,
+    "peer_http_status": 404,
+    "admin_layer": "deployed_service_functions",
+    "link_saved_and_reopened": true,
+    "selected_evidence_rows": 2,
+    "other_side_choices_in_same_round": 0,
+    "chat_in_telemetry_report": false,
+    "observation": "incomplete"
+  },
+  "postcheck": {
+    "ready": true,
+    "database_ready": true,
+    "active_rooms": 0,
+    "pending_writes": 0,
+    "telemetry_queue": 0,
+    "telemetry_rejected": 0
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "BiFazla",
+  "server_release": "cloud-bb7b779aa0300d24621d0d25c3c4e7dd96ff720a",
+  "origin": "authorized_private_test",
+  "clients": "two_socket_io_guests",
+  "matches": 1,
+  "transport": "websocket",
+  "physical_display_observed": false,
+  "playtest_telemetry": false,
+  "model_calls": 0,
+  "room_joined_at": "2026-12-14T13:51:47.184Z",
+  "mode": "production",
+  "finished": "2026-12-14T13:52:28.127Z",
+  "result": "completed",
+  "cards": 10,
+  "rows": [
+    {
+      "round": 1,
+      "seat": "B",
+      "before": 2,
+      "peer": 2,
+      "returned": 2,
+      "sameTurn": true,
+      "sale": 2,
+      "archived": 2,
+      "consistent": true
+    },
+    {
+      "round": 2,
+      "seat": "A",
+      "before": 2,
+      "peer": 3,
+      "returned": 3,
+      "sameTurn": true,
+      "sale": 3,
+      "archived": 3,
+      "consistent": true
+    }
+  ],
+  "after": {
+    "time": "2026-12-14T16:52:49+03:00",
+    "ready": true,
+    "databaseReady": true,
+    "activeRooms": 0,
+    "pendingWrites": 0
+  }
+}

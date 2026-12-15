@@ -1,0 +1,97 @@
+name: playtest-live
+
+x-service: &service
+  image: playtest-triage:${PLAYTEST_RELEASE:?Set PLAYTEST_RELEASE}
+  build:
+    context: .
+    dockerfile: Dockerfile.live
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  postgres:
+    image: postgres:18.7-bookworm@sha256:ece55f7868da684e400f82f1030a050718adbdd65c23aa500c486f6e2950dc0f
+    environment:
+      POSTGRES_USER: playtest
+      POSTGRES_DB: playtest
+      POSTGRES_PASSWORD_FILE: /run/secrets/playtest_postgres_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=scram-sha-256
+    secrets: [playtest_postgres_password]
+    networks:
+      storage:
+        aliases: [playtest-db]
+    volumes: [postgres_data:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "playtest", "-d", "playtest"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  migrate:
+    <<: *service
+    command: ["python", "-m", "playtest.live", "migrate"]
+    environment:
+      PLAYTEST_DATABASE_URL_FILE: /run/secrets/playtest_database_url
+    secrets: [playtest_database_url]
+    networks: [storage]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  telemetry:
+    <<: *service
+    mem_limit: 512m
+    cpus: 1.0
+    command: ["uvicorn", "playtest.live:create_live_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    environment:
+      PLAYTEST_PROJECT: ${PLAYTEST_PROJECT:-ihale-arena}
+      PLAYTEST_DATABASE_URL_FILE: /run/secrets/playtest_database_url
+      PLAYTEST_INGEST_TOKEN_FILE: /run/secrets/playtest_ingest_token
+      PLAYTEST_ADMIN_TOKEN_FILE: /run/secrets/playtest_admin_token
+      PLAYTEST_OPENAI_KEY_FILE: /run/secrets/playtest_openai_key
+    secrets: [playtest_database_url, playtest_ingest_token, playtest_admin_token, playtest_openai_key]
+    networks: [storage, game]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/readyz', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+
+  retention:
+    <<: *service
+    command: ["python", "-m", "playtest.live", "retention"]
+    environment:
+      PLAYTEST_DATABASE_URL_FILE: /run/secrets/playtest_database_url
+      PLAYTEST_RETENTION_DAYS: ${PLAYTEST_RETENTION_DAYS:-30}
+    secrets: [playtest_database_url]
+    networks: [storage]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    restart: unless-stopped
+
+secrets:
+  playtest_postgres_password:
+    file: ${PLAYTEST_SECRET_DIR:?Set PLAYTEST_SECRET_DIR}/postgres-password
+  playtest_database_url:
+    file: ${PLAYTEST_SECRET_DIR}/database-url
+  playtest_ingest_token:
+    file: ${PLAYTEST_SECRET_DIR}/ingest-token
+  playtest_admin_token:
+    file: ${PLAYTEST_SECRET_DIR}/admin-token
+  playtest_openai_key:
+    file: ${PLAYTEST_SECRET_DIR}/openai-key
+
+networks:
+  storage:
+    internal: true
+  game:
+    external: true
+    name: ${PLAYTEST_GAME_NETWORK:?Set PLAYTEST_GAME_NETWORK}
+
+volumes:
+  postgres_data:

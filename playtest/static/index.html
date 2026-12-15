@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d2220">
+  <title>Playtest Triage · Oyun Test Paneli</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>Playtest<br>Triage</span></a>
+    <nav aria-label="Panel">
+      <a class="nav-button" href="/unity"><span aria-hidden="true">◉</span> Unity hata takibi</a>
+      <button class="nav-button active" id="reports-nav" type="button" aria-current="page"><span aria-hidden="true">≡</span> Test raporları</button>
+      <button class="nav-button" id="issues-nav" type="button"><span aria-hidden="true">◇</span> Hata kayıtları</button>
+      <a class="nav-button" href="/docs"><span aria-hidden="true">↗</span> API dokümanı</a>
+    </nav>
+    <div class="sidebar-foot"><span class="mode-dot" aria-hidden="true"></span><span id="mode">Bağlanıyor</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Oyun test paneli</span><span id="demo-label" class="demo-label" hidden>Örnek veriler</span></header>
+    <div class="page">
+      <div class="page-heading">
+        <div><h1 id="page-title">Test raporları</h1><p id="page-intro">Yeni bildirimleri incele ve hataları sürümlere göre takip et.</p></div>
+        <button class="primary" id="new-report" type="button"><span aria-hidden="true">+</span> Rapor gönder</button>
+      </div>
+      <section class="metrics" aria-label="Durum özeti" id="metrics"></section>
+      <div class="workbench">
+        <section class="panel inbox" aria-labelledby="list-title">
+          <div class="panel-header"><h2 id="list-title">Gelen raporlar</h2><span id="list-count" class="count"></span></div>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Listede ara" placeholder="Başlık veya sürüm ara"></label>
+          <div id="item-list" class="item-list"></div>
+        </section>
+        <section class="panel detail" id="detail" aria-label="Seçili kayıt"><p class="empty">Raporlar yükleniyor…</p></section>
+      </div>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+  <dialog id="report-dialog">
+    <form id="report-form">
+      <div class="dialog-heading"><h2>Test raporu gönder</h2><button type="button" class="icon-button" id="close-dialog" aria-label="Kapat">×</button></div>
+      <label>Hata başlığı<input name="title" required minlength="4" maxlength="140" placeholder="Örn. Çanta açılınca ekran kilitleniyor"></label>
+      <label>Ne oldu?<textarea name="description" required minlength="12" maxlength="2400" rows="4" placeholder="Hatayı nasıl tekrarlayabiliriz? Ne olmasını bekliyordun?"></textarea></label>
+      <div class="form-row">
+        <label>Oyun sürümü<input name="build" required pattern="(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,3})" placeholder="1.3.0"></label>
+        <label>Platform<select name="platform" required><option>Windows</option><option>Linux</option><option>macOS</option><option>Android</option><option>iOS</option><option>Diğer</option></select></label>
+      </div>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <div class="form-actions"><button type="submit" class="primary" id="submit-report">Raporu sıraya al</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

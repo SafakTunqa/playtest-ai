@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unity Hata Takibi · Playtest Triage</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/unity.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>Playtest<br>Triage</span></a>
+    <nav aria-label="Panel">
+      <a class="nav-button active" href="/unity" aria-current="page"><span aria-hidden="true">◉</span> Unity hata takibi</a>
+      <a class="nav-button" href="/"><span aria-hidden="true">≡</span> Test raporları</a>
+      <a class="nav-button" href="/docs"><span aria-hidden="true">↗</span> API dokümanı</a>
+    </nav>
+  </aside>
+  <main>
+    <header class="topbar"><span>Oyun test paneli</span></header>
+    <div class="page">
+      <div class="page-heading">
+        <div><h1>Unity hata takibi</h1><p>Oyun testlerinden gelen hataları sürüm ve senaryoya göre incele.</p></div>
+        <div class="actions unity-actions">
+          <button id="refresh-unity" class="secondary" type="button">Yenile</button>
+          <button id="import-unity" class="primary" type="button">Oturum içe aktar</button>
+          <input type="file" id="unity-files" accept=".json,application/json" multiple hidden>
+        </div>
+      </div>
+      <p class="notice unity-notice" id="unity-notice" role="status"></p>
+      <section class="metrics" aria-label="Durum özeti" id="unity-metrics"></section>
+      <div class="workbench">
+        <section class="panel">
+          <div class="panel-header"><h2>Hata grupları</h2><span class="count" id="unity-count">0</span></div>
+          <label class="unity-filter">Oyun<select id="project-filter"><option value="">Tüm oyunlar</option></select></label>
+          <div class="item-list" id="unity-list"></div>
+        </section>
+        <section class="panel detail" id="unity-detail" aria-label="Unity hata ayrıntısı"><p class="empty">Oturumlar yükleniyor…</p></section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+x-app: &app
+  image: playtest-triage:local
+  build: .
+  environment:
+    DATABASE_URL: postgresql+psycopg://playtest:playtest@db:5432/playtest
+    EMBEDDED_WORKER: '0'
+    DEMO_DATA: ${DEMO_DATA:-1}
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.4-mini}
+    TELEMETRY_OPENAI_MODEL: ${TELEMETRY_OPENAI_MODEL:-gpt-5.4-mini}
+    REPORT_MATCH_MODE: ${REPORT_MATCH_MODE:-local}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: playtest
+      POSTGRES_USER: playtest
+      POSTGRES_PASSWORD: playtest
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, playtest, -d, playtest]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  api:
+    <<: *app
+    ports:
+      - '127.0.0.1:8000:8000'
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=3).close()"]
+      interval: 3s
+      timeout: 4s
+      retries: 10
+  worker:
+    <<: *app
+    command: [python, -m, playtest.worker]
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  postgres_data:

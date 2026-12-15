@@ -1,0 +1,16 @@
+{
+  "id": "a66e3934-13db-41e1-8f20-806611540001",
+  "project": "example-platformer",
+  "scenario": "inventory-open",
+  "build": "0.1.0",
+  "platform": "WindowsEditor",
+  "source": "editor",
+  "events": [
+    {
+      "kind": "Exception",
+      "message": "NullReferenceException: An inventory reference was missing.",
+      "stack_trace": "Example.Inventory.Open () (at Assets/Inventory.cs:43)",
+      "repeat_count": 3
+    }
+  ]
+}

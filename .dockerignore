@@ -1,0 +1,14 @@
+.venv
+.git
+.env
+.env.*
+**/__pycache__
+**/*.py[cod]
+**/*.sqlite3*
+.coverage
+.pytest_cache
+docs
+tests
+unity
+evaluate.py
+import_unity_log.py
