@@ -1,5 +1,7 @@
 # Playtest AI
 
+[![Tests](https://github.com/SafakTunqa/playtest-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/SafakTunqa/playtest-ai/actions/workflows/tests.yml)
+
 **Evidence-first QA triage for a real-time multiplayer game.** Playtest AI reads the technical events of every match of **BiFazla**, a real-time two-player mobile auction game being prepared for release on Google Play, and flags price, reconnect and connection problems before a player opens a support ticket. Automatic findings come from deterministic Python rules at zero model cost. An LLM review is optional, owner-approved and only shown when its cited evidence checks out.
 
 ## The problem
@@ -161,6 +163,8 @@ python -m unittest discover -s tests -v
 ```
 
 Database tests need `PLAYTEST_TEST_DATABASE_URL` pointing at the `postgres` database of a disposable local PostgreSQL instance. Each test class creates and drops its own database. The two BiFazla end-to-end tests ([`test_bifazla_e2e.py`](tests/test_bifazla_e2e.py), [`bifazla_support.cjs`](tests/bifazla_support.cjs)) also need the closed-source game server through `BIFAZLA_SERVER_DIR` and are skipped without it.
+
+[GitHub Actions](.github/workflows/tests.yml) runs the same command on every push and pull request with Python 3.12 and a fresh PostgreSQL 18 service, the major version used in production. The two BiFazla end-to-end tests are skipped there for the reason above.
 
 ## Repository map
 
