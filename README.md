@@ -33,6 +33,10 @@ Neither run observed a physical screen, so the price-mismatch check has not fire
 - **BiFazla's own server test suite (51 tests)** passed in the same acceptance run.
 - The automatic findings release is accepted locally and packaged, and is waiting for its production rollout. No new app build is needed for it.
 
+### Unity capture check, 16 Dec 2026
+
+The capture component from the earlier Unity prototype ([`PlaytestCapture.cs`](unity/PlaytestCapture.cs)) was run with its [smoke test](unity/check/PlaytestTriageUnityCheck.cs) in a real Unity 6 editor (6000.6.3f1, batch mode). It compiled with no errors or warnings, captured three controlled exceptions in one run and none in a clean run, and exported both runs as JSON. Sent through this service's telemetry API, they formed one issue group with 3 occurrences in build `smoke-a` and 0 in `smoke-b`, and sending the same file again did not create a duplicate. This ran in the editor, not in a player build on a device. [Report](docs/evidence/2026-12-16-unity-capture-smoke.json)
+
 ## What it detects
 
 | Finding | Raised when | Why it matters |
@@ -177,9 +181,9 @@ Database tests need `PLAYTEST_TEST_DATABASE_URL` pointing at the `postgres` data
 | [`playtest/releases.py`](playtest/releases.py) | Release-to-release reconnect comparison |
 | [`tests`](tests) | Unit, database, scenario and BiFazla end-to-end tests |
 | [`tools/model_evaluation.py`](tools/model_evaluation.py) | Model evaluation harness |
-| [`docs/evidence`](docs/evidence) | Production test reports and model evaluation results |
+| [`docs/evidence`](docs/evidence) | Production test reports, the Unity check and model evaluation results |
 | [`docs`](docs) | [Review design](docs/hata-inceleme.md), [findings reference](docs/oyun-bulgulari.md) and [model evaluation write-up](docs/model-pilot.md) |
-| [`unity`](unity), [`playtest/app.py`](playtest/app.py) | Earlier prototype: Unity crash capture and report-to-issue matching ([notes](docs/unity-ve-rapor.md)) |
+| [`unity`](unity), [`playtest/app.py`](playtest/app.py) | Earlier prototype: Unity crash capture, [checked in Unity 6](#unity-capture-check-16-dec-2026), and report-to-issue matching ([notes](docs/unity-ve-rapor.md)) |
 
 Code and this README are in English. The write-ups under [`docs`](docs) are in Turkish.
 

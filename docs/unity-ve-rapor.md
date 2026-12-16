@@ -9,6 +9,8 @@ Bu sayfa projenin BiFazla entegrasyonundan önceki ilk prototipini anlatır. BiF
 3. Play'e bas, testini yap ve Play modundan çıkmadan önce bileşen menüsünden **Finish and export playtest capture** seç. Unity Console, kaydedilen JSON'un yolunu gösterir. Aynı senaryonun hata üretmeyen oturumunu da bu şekilde kaydet.
 4. [Unity panelindeki](http://127.0.0.1:8000/unity) **Oturum içe aktar** düğmesiyle dosyaları yükle. Yerel sunucu açıksa Inspector'daki **Upload Url** alanına `http://127.0.0.1:8000/api/telemetry/runs` da yazabilirsin. Aktarım sırasında dosya yerelde kaydedilir.
 
+16 Aralık 2026'da bileşen, [kontrol testiyle](../unity/check/PlaytestTriageUnityCheck.cs) birlikte Unity 6 (6000.6.3f1) editöründe toplu modda çalıştırıldı. Derleme hatasız ve uyarısız geçti. Hatalı oturumda üç kontrollü istisna, temiz oturumda sıfır kayıt çıktı. İki dosya telemetri API'sinde tek grup olarak, `smoke-a` sürümünde 3, `smoke-b` sürümünde 0 tekrarla göründü. Oyuncu build'i veya cihaz denenmedi. [Rapor](evidence/2026-12-16-unity-capture-smoke.json)
+
 Unity açmadan akışı denemek için [örnek hatalı oturumu](../unity/examples/run-failure.json) ve [örnek temiz oturumu](../unity/examples/run-clean.json) içe aktar. İkisi de örnek senaryodur. Hata listesinde tek grup, `0.1.0` sürümünde üç tekrar ve aynı senaryonun `0.1.1` sürümünde sıfır tekrar görünür.
 
 Backend, hata türü ile ilk oyun metodunu kullanarak tekrarları gruplar. Sürüm karşılaştırmasında aynı oyun, senaryo ve kaynak tipinden gelen kayıtlar kullanılır. Arşiv dosyaları kendi grubunda görünür. Karşılaştırmadaki sıfır, o tamamlanmış testte kaydedilen sonucu gösterir.

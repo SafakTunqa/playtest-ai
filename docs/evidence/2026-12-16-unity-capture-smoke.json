@@ -1,0 +1,111 @@
+{
+  "scope": "Unity capture prototype",
+  "origin": "local_smoke_test",
+  "exported_at": "2026-12-16T00:16:04+00:00",
+  "unity": {
+    "editor": "6000.6.3f1",
+    "mode": "batch mode, no graphics, -executeMethod PlaytestTriageUnityCheck.Run",
+    "project": "new Unity project with the editor's default packages; the two scripts below are its only code",
+    "scripts": {
+      "unity/PlaytestCapture.cs": "3bd78f73e6771c15ee2752226c22f50da40ccb2a2c1c92150427b70b2b1757c6",
+      "unity/check/PlaytestTriageUnityCheck.cs": "3b2ce99a0b396391b66ff1bb5a9b0b9797dfc252797eb95ad8df886cfa3ec82f"
+    },
+    "compiler_errors": 0,
+    "compiler_warnings": 0,
+    "result": "Playtest capture verified. Controlled runs exported.",
+    "exit_code": 0,
+    "duration_seconds": 164
+  },
+  "exported_runs": [
+    {
+      "id": "734b258a-aea9-4205-abe9-c662e8fff4ae",
+      "project": "PlaytestSmoke",
+      "scenario": "collector-smoke",
+      "build": "smoke-a",
+      "platform": "WindowsEditor",
+      "source": "editor",
+      "dropped_events": 0,
+      "events": [
+        {
+          "kind": "Exception",
+          "message": "InvalidOperationException: Intentional smoke-test exception",
+          "stack_trace": "PlaytestTriageUnityCheck.LogControlledFailure () (at Assets/Editor/PlaytestTriageUnityCheck.cs:46)\nUnityEngine.Debug:LogException(Exception)\nPlaytestTriageUnityCheck:LogControlledFailure() (at Assets/Editor/PlaytestTriageUnityCheck.cs:50)\nPlaytestTriageUnityCheck:Run() (at Assets/Editor/PlaytestTriageUnityCheck.cs:25)\n"
+        },
+        {
+          "kind": "Exception",
+          "message": "InvalidOperationException: Intentional smoke-test exception",
+          "stack_trace": "PlaytestTriageUnityCheck.LogControlledFailure () (at Assets/Editor/PlaytestTriageUnityCheck.cs:46)\nUnityEngine.Debug:LogException(Exception)\nPlaytestTriageUnityCheck:LogControlledFailure() (at Assets/Editor/PlaytestTriageUnityCheck.cs:50)\nPlaytestTriageUnityCheck:Run() (at Assets/Editor/PlaytestTriageUnityCheck.cs:25)\n"
+        },
+        {
+          "kind": "Exception",
+          "message": "InvalidOperationException: Intentional smoke-test exception",
+          "stack_trace": "PlaytestTriageUnityCheck.LogControlledFailure () (at Assets/Editor/PlaytestTriageUnityCheck.cs:46)\nUnityEngine.Debug:LogException(Exception)\nPlaytestTriageUnityCheck:LogControlledFailure() (at Assets/Editor/PlaytestTriageUnityCheck.cs:50)\nPlaytestTriageUnityCheck:Run() (at Assets/Editor/PlaytestTriageUnityCheck.cs:25)\n"
+        }
+      ]
+    },
+    {
+      "id": "562f8d41-aa8f-4a41-bb5f-15f04d6a05d0",
+      "project": "PlaytestSmoke",
+      "scenario": "collector-smoke",
+      "build": "smoke-b",
+      "platform": "WindowsEditor",
+      "source": "editor",
+      "dropped_events": 0,
+      "events": []
+    }
+  ],
+  "playtest_import": {
+    "api": "POST /api/telemetry/runs, GET /api/telemetry, GET /api/telemetry/issues/{id}",
+    "database": "fresh SQLite",
+    "model_calls": 0,
+    "runs_imported": [
+      {
+        "build": "smoke-b",
+        "scenario": "collector-smoke",
+        "source": "editor",
+        "platform": "WindowsEditor",
+        "events_in_file": 0,
+        "http_status": 201,
+        "errors_counted": 0
+      },
+      {
+        "build": "smoke-a",
+        "scenario": "collector-smoke",
+        "source": "editor",
+        "platform": "WindowsEditor",
+        "events_in_file": 3,
+        "http_status": 201,
+        "errors_counted": 3
+      }
+    ],
+    "same_file_sent_again_status": 200,
+    "runs_in_database": 2,
+    "groups": [
+      {
+        "kind": "InvalidOperationException",
+        "frame": "PlaytestTriageUnityCheck.LogControlledFailure",
+        "occurrences": 3,
+        "source": "editor"
+      }
+    ],
+    "builds_for_first_group": [
+      {
+        "build": "smoke-a",
+        "affected": 1,
+        "runs": 1,
+        "occurrences": 3
+      },
+      {
+        "build": "smoke-b",
+        "affected": 0,
+        "runs": 1,
+        "occurrences": 0
+      }
+    ]
+  },
+  "not_covered": [
+    "A player build or a physical device: this ran in the Unity editor.",
+    "Upload over UnityWebRequest: FinishCapture only uploads in Play mode, so the files were imported through the API instead.",
+    "Real gameplay errors: the three exceptions are intentional and come from the smoke test."
+  ]
+}
