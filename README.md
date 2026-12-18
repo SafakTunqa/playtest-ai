@@ -41,7 +41,7 @@ The capture component from the earlier Unity prototype ([`PlaytestCapture.cs`](u
 
 | Finding | Raised when | Why it matters |
 |---|---|---|
-| **Price mismatch** | For the same match, reconnect, seat, auction and state revision, the bid the server sent differs from the bid the app reported drawing. | The player really saw a wrong price. |
+| **Price mismatch** | For the same match, reconnect, seat, auction and state revision, the bid the server sent differs from the bid the app reported drawing. | This suggests a possible display issue. The app’s receipt alone cannot confirm what the player saw. |
 | **Bid went backwards** | Disconnect and return happen in the same active auction, the state moved forward, but the server's bid dropped. | Accepted raises may have been lost. |
 | **Conflicting records** | Records of one reconnect contradict each other (a duplicate source with a new ID, or mismatched seat, build, round or revision). | The event data itself is unreliable. Any earlier price finding for that reconnect is withdrawn. |
 | **Repeated disconnects** | The same seat drops at least three separate times in one match. | Points to device or network trouble worth a look. |
