@@ -18,20 +18,22 @@ Support needs to know which of these happened, from evidence rather than a guess
 
 ### In production
 
-Playtest's API, its own PostgreSQL database and a retention job run on Google Cloud next to the BiFazla game server, which sends reconnect events to it. Two authorized private matches were played on the production server by two automated guest clients over WebSocket, 10 cards each:
+Playtest's API, its own PostgreSQL database and a retention job run on Google Cloud next to the BiFazla game server, which sends reconnect events to it. The automatic findings release went live on 16 Dec 2026, with no new app build needed.
+
+Three test matches were played on the production server. Two automated guest clients played the first two over WebSocket, 10 cards each. The third was played by hand, with the web build on one side and the installed Android app on the other:
 
 | Date | What was checked | Result |
 |---|---|---|
 | 14 Dec 2026 | Two reconnects in the middle of an auction, before Playtest events were enabled | Both consistent. The bid before the drop, the opponent's view, the bid on return, the sale and the archived record agree. In round 2 the opponent raised from 2 to 3 while the player was away and the returning player correctly saw 3. No model calls. [Report](docs/evidence/2026-12-14-private-match.json) |
 | 15 Dec 2026 | The same flow with Playtest events enabled, plus a support ticket opened from the match | 4 events delivered (2 disconnects, 2 return snapshots), 0 rejected, empty queue. Both reconnects were classified as *incomplete* because automated clients send no screen receipt, so no false alarm was raised. The ticket was linked to the round 2 reconnect with 2 evidence rows. The other player got 404 for it and the chat never entered the event report. Afterwards the server was ready with 0 active rooms and 0 pending writes. [Report](docs/evidence/2026-12-15-live-support.json) |
+| 16 Dec 2026 | Web 1.0.4 against Android 1.0.4 with automatic findings live, dropping the connection on both sides | 6 events delivered (2 disconnects, 2 return snapshots, 2 screen receipts). Both reconnects were classified as *matched*: the bid each app reported drawing equals the bid the server sent. 0 findings, as expected. One more drop, between two auctions, was not recorded because only drops that start during an auction are traced. |
 
-Neither run observed a physical screen, so the price-mismatch check has not fired in production yet. The next acceptance step is one auction on two real phones running the current Android build.
+The price check now runs on receipts from real clients in production. In this match it found no mismatch, so it raised nothing. A receipt shows what the app drew, not what the player saw, and the bid did not change during either drop.
 
 ### Automated tests, 15 Dec 2026
 
 - **37 Python tests** in this repository pass against PostgreSQL: unit and database tests, the [eight-scenario test](#scenario-test) and two end-to-end tests that run the real BiFazla server code and admin panel against this service.
 - **BiFazla's own server test suite (51 tests)** passed in the same acceptance run.
-- The automatic findings release is accepted locally and packaged, and is waiting for its production rollout. No new app build is needed for it.
 
 ### Unity capture check, 16 Dec 2026
 
@@ -189,7 +191,6 @@ Code and this README are in English. The write-ups under [`docs`](docs) are in T
 
 ## Roadmap
 
-- One auction on two real phones, comparing the price the player saw, the price the server sent and the app's render receipt.
 - End-of-match events for the next checks: wrong amount charged, card awarded to the wrong player, wrong match result, a move processed twice, a raise that never reached the server.
 - The independent evaluation set described above, plus measuring whether support engineers find the suggestions useful.
 

@@ -43,7 +43,7 @@ Bu kartın yerleşimi öneridir. Canlı maçta Playtest servisi etkin değildi. 
 | Yönetim | `adminPlaytestUi.js` maçta **Teknik olaylar** kartlarını, `adminGameSupportUi.js` talepte **Teknik inceleme aç** seçeneğini gösteriyor. | Destek yazışması ve dönüş seçimi BiFazla'da kalır. |
 | [Playtest servisi](../playtest/live.py) | Maç sorgusu en yeni 50 olaydan başlayıp bu dönüşlerin eski kanıtlarını da getirir. [Python kuralı](../playtest/reconnect.py) dönüşleri sınıflandırır. | Tamamen liste dışında kalmış bir dönüş kimliğiyle ayrıca sorgulanabilir. BiFazla 1.0.4 için hazırlanan panel yaması ek sorguyu kullanıyor. |
 | [Metin eşleştirmesi](../playtest/matching.py) | [Ayrı rapor akışı](../playtest/app.py) benzer sorunlar öneriyor. Bu akış canlı maçlarla bağlı değil. | Arama ve alıntı kontrolünden yararlanabiliriz. Özel yönetim yetkisi ve kanıt bağlantısını ayrıca kurmalıyız. |
-| Google Cloud ve telefon | 15 Aralık'ta sunucu 1.0.4 tabanlı Playtest yamasına geçti. Destek ve teknik kayıtlar etkin. Android 1.0.3 ve önceki paketler ekran bildirimi göndermez. Yayına hazırlanan 1.0.4 paketinin bu bildirimi gerçek cihazda gönderdiği henüz doğrulanmadı. | Eksik mobil veri geriye dönük üretilemez. Fiziksel ekran kabulü için gerçek cihazlarla maç gerekir. |
+| Google Cloud ve telefon | 15 Aralık'ta sunucu 1.0.4 tabanlı Playtest yamasına geçti. Destek ve teknik kayıtlar etkin. Otomatik bulgular 16 Aralık'ta canlıya alındı. Android 1.0.3 ve önceki paketler ekran bildirimi göndermez. Yayına hazırlanan 1.0.4 paketinin bu bildirimi gönderdiği aynı gün canlı bir maçta doğrulandı. | Eksik mobil veri geriye dönük üretilemez. Bildirim, uygulamanın çizdiği fiyattır. Oyuncunun ne gördüğünü tek başına kanıtlamaz. |
 
 ## Önerilen ilk sürüm
 
